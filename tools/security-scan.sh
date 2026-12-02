@@ -55,6 +55,7 @@ config() {
     --fail-on high,medium
   echo "== Caddyfile (validation, avec et sans le site des statistiques, puis format)"
   local tmp; tmp="$(mktemp -d)"; cp caddy-sites/stats.caddy.example "$tmp/stats.caddy"
+  printf 'default_sni 192.0.2.10\n' > "$tmp/default.sni"   # accès par adresse IP (option déposée par Ansible)
   docker run --rm -e SITE_DOMAIN=exemple.test -v "$ROOT/Caddyfile:/etc/caddy/Caddyfile:ro" "$CADDY" \
     sh -c 'mkdir -p /etc/caddy/sites && caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile'
   docker run --rm -e SITE_DOMAIN=exemple.test -e SITE_APEX=exemple.test -v "$ROOT/Caddyfile:/etc/caddy/Caddyfile:ro" -v "$tmp:/etc/caddy/sites:ro" "$CADDY" \

@@ -1,6 +1,7 @@
-# Nom interne. Let's Encrypt ne peut pas le signer : certificat de l'autorité locale de Caddy.
+# Noms internes (DNS privé) et adresses IP du serveur. Let's Encrypt ne signe ni les uns ni les autres :
+# certificat de l'autorité locale de Caddy (un certificat par nom, avec l'IP en « IP SAN » pour les adresses).
 # Bloc autonome : un fichier importé ne voit pas les snippets du Caddyfile principal.
-{{ website_internal_domain }} {
+{{ website_internal_names | join(', ') }} {
 	tls internal
 	encode zstd gzip
 

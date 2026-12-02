@@ -4,6 +4,10 @@
 	servers {
 		protocols h1 h2 h3
 	}
+	# Accès par adresse IP : un client qui se connecte à une IP n'envoie pas de nom (SNI), et derrière la
+	# redirection de ports de Docker Caddy ne voit pas l'adresse visée. Ansible dépose ici « default_sni <IP> »
+	# (fichier .sni) pour que ces connexions reçoivent le certificat de l'IP. Aucun fichier : aucune option.
+	import /etc/caddy/sites/*.sni
 }
 
 # Pages d'erreur autonomes (caddy-errors/, générées par tools/caddy_errors.py) : servies par Caddy quand

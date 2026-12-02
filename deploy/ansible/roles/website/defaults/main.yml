@@ -16,6 +16,16 @@ website_domain: www.ipnoria.tech
 # Interne : nom du DNS privé. Certificat local de Caddy. Vide = pas de second nom.
 # Le contrôle de santé passe par lui quand il est renseigné.
 website_internal_domain: ipnoria.ar-systems.fr
+# Adresses IP pour lesquelles Caddy présente un certificat (reverse proxy ou outil qui se connecte à l'IP du serveur).
+# Par défaut : l'adresse de l'interface de la route par défaut du serveur. [] = aucune ; une liste explicite remplace
+# le défaut (la première sert d'adresse par défaut pour les clients qui n'envoient pas de nom).
+# Le certificat vient de l'autorité locale de Caddy : aucune autorité publique ne signe une adresse privée.
+website_internal_ips: >-
+  {{ [ansible_default_ipv4.address] if (ansible_default_ipv4 | default({})).address is defined else [] }}
+# Noms et adresses servis avec le certificat local (calculé, ne pas renseigner)
+website_internal_names: >-
+  {{ ([website_internal_domain] if (website_internal_domain | default('')) | length > 0 else [])
+  + (website_internal_ips | default([])) }}
 
 # Page de maintenance (503) servie par Caddy à la place du site : -e website_maintenance=true
 website_maintenance: false

@@ -86,21 +86,39 @@
   when: website_analytics_enabled
   notify: Relancer le site
 
-- name: Site interne (certificat local, Let's Encrypt ne signe pas ce nom)
+- name: Site interne (certificat local, Let's Encrypt ne signe ni le nom privé ni les adresses IP)
   ansible.builtin.template:
     src: internal.caddy.j2
     dest: "{{ website_dir }}/caddy-sites/internal.caddy"
     owner: root
     group: root
     mode: "0644"
-  when: (website_internal_domain | default('')) | length > 0
+  when: website_internal_names | length > 0
   notify: Relancer le site
 
 - name: Pas de site interne s'il n'est pas défini
   ansible.builtin.file:
     path: "{{ website_dir }}/caddy-sites/internal.caddy"
     state: absent
-  when: (website_internal_domain | default('')) | length == 0
+  when: website_internal_names | length == 0
+  notify: Relancer le site
+
+# Une connexion par adresse IP n'envoie pas de nom (SNI) : sans cette option, Caddy ne sait pas quel certificat présenter.
+- name: Certificat par défaut pour les connexions par adresse IP
+  ansible.builtin.copy:
+    content: "default_sni {{ website_internal_ips | first }}\n"
+    dest: "{{ website_dir }}/caddy-sites/default.sni"
+    owner: root
+    group: root
+    mode: "0644"
+  when: website_internal_ips | length > 0
+  notify: Relancer le site
+
+- name: Pas de certificat par défaut sans adresse IP
+  ansible.builtin.file:
+    path: "{{ website_dir }}/caddy-sites/default.sni"
+    state: absent
+  when: website_internal_ips | length == 0
   notify: Relancer le site
 
 - name: Pas de site des statistiques s'il est désactivé
@@ -154,22 +172,22 @@
 
 # Un passage précédent a pu écrire le fichier puis échouer avant le rechargement :
 # le modèle ne change plus, donc rien ne notifie le redémarrage, et Caddy garde l'ancienne configuration.
-- name: Noms actuellement servis par Caddy
+- name: Noms et adresses actuellement servis par Caddy
   ansible.builtin.command:
     cmd: docker compose exec -T caddy wget -qO- http://127.0.0.1:2019/config/
     chdir: "{{ website_dir }}"
   register: caddy_loaded
   changed_when: false
   no_log: true
-  when: (website_internal_domain | default('')) | length > 0
+  when: website_internal_names | length > 0
 
-- name: Recharger Caddy s'il ne sert pas encore le nom interne
+- name: Recharger Caddy s'il ne sert pas encore tous les noms internes
   ansible.builtin.command:
     cmd: docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
     chdir: "{{ website_dir }}"
   when: >-
-    (website_internal_domain | default('')) | length > 0
-    and website_internal_domain not in (caddy_loaded.stdout | default(''))
+    website_internal_names | length > 0
+    and (website_internal_names | reject('in', caddy_loaded.stdout | default('')) | list | length) > 0
   changed_when: true
 
 - name: Le site répond (santé, via le nom interne s'il existe, sinon le nom externe)
