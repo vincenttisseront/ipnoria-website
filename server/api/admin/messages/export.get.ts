@@ -7,6 +7,7 @@ export default defineEventHandler(async (event) => {
   await requireAdmin(event)
   const q = getQuery(event)
   const { sql, args } = inboxWhere(q.filtre, q.q)
+  // nosemgrep: scanoria-js-sql-concat -- clause WHERE choisie parmi des fragments statiques, valeurs passées en paramètres ($n)
   const { rows } = await useDb().query<{
     created_at: Date, name: string, email: string, company: string, topic: string, message: string, handled_at: Date | null
   }>(

@@ -6,6 +6,7 @@ export default defineEventHandler(async (event) => {
   if (!/^\d{1,12}$/.test(id)) throw createError({ statusCode: 404 })
   const preview = getQuery(event).apercu === '1'
   if (preview) await requireAdmin(event)
+  // nosemgrep: scanoria-js-sql-concat -- fragment SQL constant du code, valeurs passées en paramètres ($n)
   const r = await useDb().query(
     `SELECT logo, logo_type FROM customer_references WHERE id = $1 AND logo IS NOT NULL ${preview ? '' : 'AND published'}`, [id],
   )

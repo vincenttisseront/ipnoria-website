@@ -208,7 +208,8 @@
     website_health_host: "{{ website_internal_domain | default(website_domain, true) }}"
   ansible.builtin.uri:
     url: "https://{{ website_health_host }}/api/health"
-    # Le certificat interne est signé par Caddy, pas par une autorité publique.
+    # Le certificat interne est signé par Caddy, pas par une autorité publique : la validation n'est levée que pour ce nom.
+    # checkov:skip=CKV_ANSIBLE_1: nom interne signé par l'autorité locale de Caddy ; le nom public reste validé
     validate_certs: "{{ website_health_host != 'localhost' and website_health_host != (website_internal_domain | default('')) }}"
     status_code: 200
   register: website_health

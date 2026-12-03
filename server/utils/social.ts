@@ -92,7 +92,7 @@ export async function carouselPdf(kind: string, key: string, l: L): Promise<Buff
   else if (kind === 'article') {
     const a = ARTICLES.find(x => x.id === key)
     if (!a) return null
-    slides.push({ kind: 'cover', kicker: l === 'en' ? 'Article' : 'Article', title: a.title[l], subtitle: a.description[l] })
+    slides.push({ kind: 'cover', kicker: 'Article', title: a.title[l], subtitle: a.description[l] })
     for (const s of a.sections[l]) slides.push({ kind: 'list', heading: s.h, items: s.p.map(p => p.split(/(?<=[.!?])\s/)[0]!), index: 0, total: 0 })
     slides.push({ kind: 'end', title: l === 'en' ? 'Read the full article' : 'Lire l\'article complet', text: a.description[l], url: `${host}${l === 'en' ? `/en/articles/${a.slug.en}` : `/articles/${a.slug.fr}`}` })
   }

@@ -6,6 +6,7 @@ export default defineEventHandler(async (event) => {
   const s = accountsEnabled() ? await getAccountSession(event) : null
   const me = s && !s.mfaPending ? s.user.id : null
   const db = useDb()
+  // nosemgrep: scanoria-js-sql-concat -- fragment SQL constant du code, valeurs passées en paramètres ($n)
   const r = await db.query(
     `SELECT ${IDEA_SELECT}, EXISTS (SELECT 1 FROM idea_votes v WHERE v.idea_id = i.id AND v.user_id = $2) AS voted,
             COALESCE(i.author_id = $2, false) AS mine

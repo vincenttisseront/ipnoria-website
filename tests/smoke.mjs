@@ -96,7 +96,7 @@ check('formulaire : autre origine refusée', async () => {
   assert.equal((await post(form(), { origin: 'https://evil.example' })).status, 403)
 })
 check('formulaire : piège à robots silencieux', async () => {
-  assert.equal((await post(form({ website: 'http://spam' }))).status, 200)
+  assert.equal((await post(form({ website: 'http://spam' }))).status, 200) // NOSONAR : donnée de test (champ piège à robots)
 })
 check('formulaire : limitation de débit', async () => {
   let last = 0

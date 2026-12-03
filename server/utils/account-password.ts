@@ -29,7 +29,7 @@ export function passwordProblem(pw: string, email = ''): PasswordProblem | null 
 /** Nombre d'apparitions du mot de passe dans des fuites connues ; 0 si le service ne répond pas. */
 export async function breachCount(pw: string, fetcher: typeof fetch = fetch): Promise<number> {
   // nosemgrep: ajinabraham.njsscan.crypto.crypto_node.node_sha1 -- l'API Pwned Passwords (k-anonymat) exige SHA-1 ; seuls 5 caractères du condensé quittent le serveur
-  const h = createHash('sha1').update(pw).digest('hex').toUpperCase()
+  const h = createHash('sha1').update(pw).digest('hex').toUpperCase() // NOSONAR : SHA-1 imposé par l'API Pwned Passwords (k-anonymat)
   try {
     const res = await fetcher(`https://api.pwnedpasswords.com/range/${h.slice(0, 5)}`, {
       headers: { 'Add-Padding': 'true', 'User-Agent': 'ipnoria-website' },

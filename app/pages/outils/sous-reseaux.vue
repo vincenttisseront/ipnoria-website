@@ -6,7 +6,7 @@ const localePath = useLocalePath()
 useSeoMeta({ title: () => t('tools.subnets.title'), description: () => t('tools.subnets.lead') })
 
 const { state } = useLocalState('ipnoria-subnets', () => ({
-  block: '10.20.0.0/16',
+  block: '10.20.0.0/16', // NOSONAR : exemple de plan d'adressage (réseau privé), pas une adresse réelle
   mode: 'vlsm' as 'vlsm' | 'equal',
   count: 8,
   reqs: [

@@ -1,8 +1,11 @@
+# Les mises à jour attendent 7 jours après leur publication (cooldown) : une version compromise est en général retirée avant.
+# Les alertes de sécurité ne sont pas concernées par ce délai.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
     open-pull-requests-limit: 10
     groups:
       nuxt:
@@ -12,12 +15,15 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
   - package-ecosystem: docker-compose
     directory: /
     schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
     groups:
       actions:
         patterns: ["*"]

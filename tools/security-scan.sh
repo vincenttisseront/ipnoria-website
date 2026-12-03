@@ -61,7 +61,8 @@ config() {
   docker run --rm -e SITE_DOMAIN=exemple.test -e SITE_APEX=exemple.test -v "$ROOT/Caddyfile:/etc/caddy/Caddyfile:ro" -v "$tmp:/etc/caddy/sites:ro" "$CADDY" \
     caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
   rm -rf "$tmp"
-  docker run --rm -i "$CADDY" caddy fmt - < Caddyfile | diff -u Caddyfile - || { echo "Caddyfile mal formaté : caddy fmt --overwrite Caddyfile"; return 1; }
+  local formatted; formatted="$(docker run --rm -i "$CADDY" caddy fmt - < Caddyfile)"
+  diff -u Caddyfile <(printf '%s\n' "$formatted") || { echo "Caddyfile mal formaté : caddy fmt --overwrite Caddyfile"; return 1; }
 }
 
 dockerfile() {

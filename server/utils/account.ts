@@ -89,6 +89,7 @@ export async function createSession(event: H3Event, userId: string, opts: { mfaP
         AND kind IN ('register', 'register_github', 'login', 'login_passkey', 'login_github', 'login_recovery') LIMIT 1`, [userId, d.label],
   )
   const expires = opts.mfaPending ? `now() + interval '${PENDING_MINUTES} minutes'` : `now() + interval '${SESSION_DAYS} days'`
+  // nosemgrep: scanoria-js-sql-concat -- durée de session : constantes numériques du module, valeurs utilisateur en paramètres ($n)
   await db.query(
     `INSERT INTO user_sessions (user_id, token_hash, mfa_pending, device, device_hash, ip_hash, expires_at)
      VALUES ($1, $2, $3, $4, $5, $6, ${expires})`,
@@ -117,6 +118,7 @@ const USER_SQL = `
   (SELECT count(*)::int FROM user_passkeys p WHERE p.user_id = u.id) AS passkeys, u.created_at AS "createdAt"`
 
 export async function loadUser(id: string): Promise<AccountUser | null> {
+  // nosemgrep: scanoria-js-sql-concat -- USER_SQL est une constante du module, l'identifiant est un paramètre ($1)
   const r = await useDb().query(`SELECT ${USER_SQL} FROM users u WHERE u.id = $1`, [id])
   return r.rows[0] ? trusted(r.rows[0] as AccountUser) : null
 }
@@ -127,6 +129,7 @@ export async function getAccountSession(event: H3Event): Promise<AccountSession 
   const token = getCookie(event, SESSION_COOKIE)
   if (!token || !accountsEnabled()) { event.context.account = null; return null }
   const db = useDb()
+  // nosemgrep: scanoria-js-sql-concat -- USER_SQL est une constante du module, le condensé du jeton est un paramètre ($1)
   const r = await db.query(
     `SELECT s.id::text AS sid, s.mfa_pending, s.reauth_at, s.last_seen_at < now() - interval '1 hour' AS stale, ${USER_SQL}
        FROM user_sessions s JOIN users u ON u.id = s.user_id
@@ -136,6 +139,7 @@ export async function getAccountSession(event: H3Event): Promise<AccountSession 
   const row = r.rows[0]
   if (!row) { deleteCookie(event, SESSION_COOKIE, { path: '/' }); event.context.account = null; return null }
   if (row.stale && !row.mfa_pending) {
+    // nosemgrep: scanoria-js-sql-concat -- durée de session : constante numérique du module, identifiant en paramètre ($1)
     await db.query(`UPDATE user_sessions SET last_seen_at = now(), expires_at = now() + interval '${SESSION_DAYS} days' WHERE id = $1`, [row.sid])
     setCookie(event, SESSION_COOKIE, token, { httpOnly: true, secure: secureCookie(), sameSite: 'lax', path: '/', maxAge: SESSION_DAYS * 86400 })
   }

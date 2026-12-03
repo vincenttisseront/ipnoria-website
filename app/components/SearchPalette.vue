@@ -78,7 +78,7 @@ function scrollActive() {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" class="shrink-0 text-muted" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input
             ref="input" v-model="q" type="text" role="combobox" aria-expanded="true" aria-controls="search-results"
-            :aria-activedescendant="hits.length ? `search-hit-${active}` : undefined" aria-autocomplete="list"
+            :aria-activedescendant="hits.length ? `search-hit-${active}` : undefined" aria-autocomplete="list" :aria-label="t('search.placeholder')"
             class="h-14 flex-1 bg-transparent text-[1.05rem] text-fg outline-none placeholder:text-muted" :placeholder="t('search.placeholder')" autocomplete="off" spellcheck="false"
           >
           <span v-if="loading" class="size-4 shrink-0 animate-spin rounded-full border-2 border-line-strong border-t-accent" aria-hidden="true" />

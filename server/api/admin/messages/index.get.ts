@@ -5,6 +5,7 @@ export default defineEventHandler(async (event) => {
   const { sql, args } = inboxWhere(q.filtre, q.q)
   const db = useDb()
   const [{ rows }, { rows: [stats] }] = await Promise.all([
+    // nosemgrep: scanoria-js-sql-concat -- clause WHERE choisie parmi des fragments statiques, valeurs passées en paramètres ($n)
     db.query(`SELECT id, created_at, locale, name, email, company, topic, message, handled_at, replied_at, reply_body
                 FROM contact_messages WHERE ${sql} ORDER BY created_at DESC LIMIT 200`, args),
     db.query<{ open: number, total: number, subscribers: number }>(

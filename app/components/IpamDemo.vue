@@ -10,7 +10,7 @@ const COLS = 16
 
 function mulberry32(seed: number) {
   return () => {
-    seed |= 0; seed = (seed + 0x6D2B79F5) | 0
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0 // NOSONAR : arithmétique entière 32 bits voulue (générateur pseudo-aléatoire déterministe)
     let r = Math.imul(seed ^ (seed >>> 15), 1 | seed)
     r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r
     return ((r ^ (r >>> 14)) >>> 0) / 4294967296

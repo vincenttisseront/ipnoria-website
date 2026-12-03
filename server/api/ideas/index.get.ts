@@ -26,6 +26,7 @@ export default defineEventHandler(async (event) => {
     args.push(`%${text.replace(/[\\%_]/g, m => `\\${m}`)}%`)
     where.push(`(i.title::text ILIKE $${args.length} OR i.body::text ILIKE $${args.length})`)
   }
+  // nosemgrep: scanoria-js-sql-concat -- fragments WHERE et tri choisis dans des listes statiques (statut vérifié), valeurs passées en paramètres ($n)
   const r = await useDb().query(
     `SELECT ${IDEA_SELECT},
             EXISTS (SELECT 1 FROM idea_votes v WHERE v.idea_id = i.id AND v.user_id = $1) AS voted

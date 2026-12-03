@@ -20,7 +20,7 @@ const entry = (kind: SearchKind, title: string, context: string, url: string, te
 function staticPages(locale: Locale): SearchEntry[] {
   const fr = locale === 'fr'
   const p = (title: [string, string], url: [string, string], text: [string, string], kind: SearchKind = 'page') =>
-    entry(kind, fr ? title[0] : title[1], fr ? 'Page' : 'Page', L(locale, url[0], url[1]), fr ? text[0] : text[1])
+    entry(kind, fr ? title[0] : title[1], 'Page', L(locale, url[0], url[1]), fr ? text[0] : text[1])
   return [
     p(['Outils', 'Tools'], ['/outils', '/tools'], ['checklist dimensionnement import DHCP sous-réseaux calculatrice', 'checklist sizing DHCP import subnets calculator']),
     p(['Checklist avant installation', 'Pre-install checklist'], ['/outils/checklist', '/tools/checklist'], ['prérequis réseau ports pare-feu DNS compte de service Active Directory hyperviseur', 'prerequisites network ports firewall DNS service account Active Directory hypervisor'], 'tool'),
@@ -45,7 +45,7 @@ function contentEntries(locale: Locale): SearchEntry[] {
   const fr = locale === 'fr'
   for (const g of GUIDES[locale]) {
     const url = L(locale, `/guides/${g.slug}`, `/guides/${g.slug}`)
-    out.push(entry('guide', g.title, fr ? 'Guide' : 'Guide', url, `${g.summary} ${g.intro} ${g.outro}`))
+    out.push(entry('guide', g.title, 'Guide', url, `${g.summary} ${g.intro} ${g.outro}`))
     for (const s of g.steps) out.push(entry('guide', s.title, g.title, url, `${s.text} ${s.code ?? ''}`))
   }
   for (const r of COMPARISON[locale]) {
