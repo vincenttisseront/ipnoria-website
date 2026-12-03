@@ -11,7 +11,7 @@ const ALLOWED = /^(?:README(?:\.en)?\.md|CHANGELOG\.md|OPEN-SOURCE\.md|LICENSE|d
  * sinon depuis raw.githubusercontent.com. Mis en cache une heure ; une version périmée sert si GitHub ne répond pas.
  */
 export const fetchRepoFile = defineCachedFunction(async (path: string, binary = false): Promise<string> => {
-  if (!ALLOWED.test(path)) throw createError({ statusCode: 404 })
+  if (!ALLOWED.test(path)) throw createError({ statusCode: 404 }) // nosemgrep: ajinabraham.njsscan.dos.regex_dos.regex_dos -- liste blanche de noms de fichiers, sans quantificateur imbriqué
   const { docsLocalDir } = useRuntimeConfig()
   if (docsLocalDir) {
     const full = normalize(join(docsLocalDir, path))

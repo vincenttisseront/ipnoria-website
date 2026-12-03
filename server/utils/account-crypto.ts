@@ -29,8 +29,8 @@ export function seal(plain: Buffer, key: Buffer): string {
 
 export function unseal(sealed: string, key: Buffer): Buffer {
   const [iv, tag, data] = sealed.split('.').map(s => Buffer.from(s, 'base64url'))
-  if (!iv || !tag || !data) throw new Error('sealed value malformed')
-  const d = createDecipheriv('aes-256-gcm', key, iv)
+  if (!iv || !tag || !data || tag.length !== 16) throw new Error('sealed value malformed')
+  const d = createDecipheriv('aes-256-gcm', key, iv, { authTagLength: 16 })
   d.setAuthTag(tag)
   return Buffer.concat([d.update(data), d.final()])
 }

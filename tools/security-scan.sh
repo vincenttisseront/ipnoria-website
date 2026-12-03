@@ -43,7 +43,7 @@ fs() {
   echo "== Trivy (dépôt : vulnérabilités, secrets, configuration)"
   run -v trivy-cache:/root/.cache "$TRIVY" fs /src \
     --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --ignore-unfixed \
-    --skip-dirs node_modules,.nuxt,.output,reports --exit-code 1 --no-progress
+    --skip-dirs node_modules,.nuxt,.output,reports,.product --exit-code 1 --no-progress
 }
 
 config() {
@@ -73,7 +73,7 @@ sast() {
   echo "== Semgrep"
   run "$SEMGREP" semgrep scan --error --metrics=off --quiet \
     --config p/javascript --config p/typescript --config p/nodejsscan --config p/secrets --config p/dockerfile \
-    --exclude node_modules --exclude .nuxt --exclude .output --exclude reports --exclude tests \
+    --exclude node_modules --exclude .nuxt --exclude .output --exclude reports --exclude tests --exclude .product \
     --sarif --output /src/reports/semgrep.sarif
 }
 

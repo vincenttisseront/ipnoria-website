@@ -10,6 +10,8 @@ dist/
 !.env.example
 .DS_Store
 reports/
+# Documentation du produit, clonée par la CI et le test de fumée
+.product/
 
 # Ansible : inventaire et secrets locaux
 deploy/ansible/inventories/*/hosts.yml

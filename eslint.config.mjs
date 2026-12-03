@@ -7,5 +7,5 @@ export default withNuxt({
     'no-console': ['error', { allow: ['info', 'warn', 'error'] }],
   },
 }, {
-  ignores: ['.output/**', '.nuxt/**', 'coverage/**', 'node_modules/**'],
+  ignores: ['.output/**', '.nuxt/**', 'coverage/**', 'node_modules/**', '.product/**'],
 })

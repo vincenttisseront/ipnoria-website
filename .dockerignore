@@ -17,3 +17,4 @@ Caddyfile
 .gitleaks.toml
 sonar-project.properties
 lefthook.yml
+.product

@@ -51,6 +51,7 @@ export function requireAccounts(): void {
   if (!accountsEnabled()) throw createError({ statusCode: 503, statusMessage: 'Accounts unavailable' })
 }
 
+// nosemgrep: ajinabraham.njsscan.generic.hardcoded_secrets.node_secret -- le secret vient de la configuration d'exécution, rien n'est codé en dur
 export const totpKey = () => deriveKey(String(useRuntimeConfig().accounts.secret), 'totp')
 export const sealTotp = (secret: Buffer) => seal(secret, totpKey())
 export const unsealTotp = (s: string) => unseal(s, totpKey())
@@ -108,6 +109,7 @@ export async function destroySession(event: H3Event): Promise<void> {
   event.context.account = undefined
 }
 
+// nosemgrep: ajinabraham.njsscan.generic.hardcoded_secrets.node_username -- noms de colonnes SQL, aucun identifiant codé en dur
 const USER_SQL = `
   u.id::text, u.email, u.email_verified_at IS NOT NULL AS "emailVerified", u.display_name AS "displayName",
   u.organization, u.locale, u.notify_status AS "notifyStatus", u.notify_comments AS "notifyComments",
@@ -211,7 +213,7 @@ export async function issueToken(userId: string, purpose: 'verify' | 'reset' | '
 
 /** Consomme un lien : renvoie l'utilisateur et la donnée associée, ou null s'il est inconnu, utilisé ou expiré. */
 export async function consumeToken(token: string, purpose: 'verify' | 'reset' | 'email'): Promise<{ userId: string, data: string | null } | null> {
-  if (!/^[\w-]{20,100}$/.test(token)) return null
+  if (!/^[\w-]{20,100}$/.test(token)) return null // nosemgrep: ajinabraham.njsscan.dos.regex_dos.regex_dos -- classe de caractères simple, longueur bornée
   const r = await useDb().query(
     `UPDATE user_tokens SET used_at = now()
       WHERE token_hash = $1 AND purpose = $2 AND used_at IS NULL AND expires_at > now()
@@ -223,6 +225,7 @@ export async function consumeToken(token: string, purpose: 'verify' | 'reset' | 
 
 /** Chemin de retour sûr après connexion : chemin local seulement (pas d'URL externe, pas de //). */
 export function safeNext(next: unknown, fallback = '/compte'): string {
+  // nosemgrep: ajinabraham.njsscan.dos.regex_dos.regex_dos -- une seule classe de caractères répétée, temps linéaire
   return typeof next === 'string' && /^\/(?![/\\])[\w\-./?=&#%]*$/.test(next) ? next : fallback
 }
 

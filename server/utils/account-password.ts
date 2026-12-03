@@ -22,12 +22,13 @@ export function passwordProblem(pw: string, email = ''): PasswordProblem | null 
   if (pw.length < 12 || pw.length > 128) return 'length'
   const local = email.split('@')[0]?.toLowerCase() ?? ''
   if (local.length >= 4 && pw.toLowerCase().includes(local)) return 'email'
-  if (COMMON.test(pw)) return 'common'
+  if (COMMON.test(pw)) return 'common' // nosemgrep: ajinabraham.njsscan.dos.regex_dos.regex_dos -- motif sans quantificateur imbriqué, mot de passe borné à 128 caractères
   return null
 }
 
 /** Nombre d'apparitions du mot de passe dans des fuites connues ; 0 si le service ne répond pas. */
 export async function breachCount(pw: string, fetcher: typeof fetch = fetch): Promise<number> {
+  // nosemgrep: ajinabraham.njsscan.crypto.crypto_node.node_sha1 -- l'API Pwned Passwords (k-anonymat) exige SHA-1 ; seuls 5 caractères du condensé quittent le serveur
   const h = createHash('sha1').update(pw).digest('hex').toUpperCase()
   try {
     const res = await fetcher(`https://api.pwnedpasswords.com/range/${h.slice(0, 5)}`, {

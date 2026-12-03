@@ -4,9 +4,15 @@
   ansible.builtin.assert:
     that:
       - item is match('^[^@\s,]+@[^@\s,]+\.[^@\s,]+$')
-    fail_msg: "website_admin_emails doit contenir des adresses complètes. Une seule adresse peut être écrite telle quelle ; plusieurs adresses forment une liste."
+    fail_msg: >-
+      website_admin_emails doit contenir des adresses complètes. Une seule adresse peut être écrite telle quelle ;
+      plusieurs adresses forment une liste.
     quiet: true
-  loop: "{{ (((website_admin_emails | default([])) | string).split(',') if ((website_admin_emails | default([])) | type_debug) not in ['list', 'AnsibleSequence'] else (website_admin_emails | default([]))) | map('trim') | reject('equalto', '') | list }}"
+  loop: >-
+    {{ (((website_admin_emails | default([])) | string).split(',')
+    if ((website_admin_emails | default([])) | type_debug) not in ['list', 'AnsibleSequence']
+    else (website_admin_emails | default([])))
+    | map('trim') | reject('equalto', '') | list }}
 
 - name: Contrôle des secrets obligatoires
   ansible.builtin.assert:
@@ -183,7 +189,7 @@
   ansible.builtin.command:
     cmd: docker compose exec -T caddy wget -qO- http://127.0.0.1:2019/config/
     chdir: "{{ website_dir }}"
-  register: caddy_loaded
+  register: website_caddy_loaded
   changed_when: false
   no_log: true
   when: website_internal_names | length > 0
@@ -194,7 +200,7 @@
     chdir: "{{ website_dir }}"
   when: >-
     website_internal_names | length > 0
-    and (website_internal_names | reject('in', caddy_loaded.stdout | default('')) | list | length) > 0
+    and (website_internal_names | reject('in', website_caddy_loaded.stdout | default('')) | list | length) > 0
   changed_when: true
 
 - name: Le site répond (santé, via le nom interne s'il existe, sinon le nom externe)
