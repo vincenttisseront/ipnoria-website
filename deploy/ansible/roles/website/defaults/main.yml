@@ -13,9 +13,10 @@ website_analytics_enabled: false
 website_admin_emails: []
 # Externe : nom public (DNS, certificat Let's Encrypt, adresses du site).
 website_domain: www.ipnoria.tech
-# Interne : nom du DNS privé. Certificat local de Caddy. Vide = pas de second nom.
+# Interne : nom du DNS privé (par exemple site.interne.example). Certificat local de Caddy. Vide = pas de second nom.
 # Le contrôle de santé passe par lui quand il est renseigné.
-website_internal_domain: ipnoria.ar-systems.fr
+# Propre à chaque installation : à définir dans les variables du modèle de job AWX (ou de l'inventaire), pas dans le dépôt.
+website_internal_domain: ""
 # Adresses IP pour lesquelles Caddy présente un certificat (reverse proxy ou outil qui se connecte à l'IP du serveur).
 # Par défaut : l'adresse de l'interface de la route par défaut du serveur. [] = aucune ; une liste explicite remplace
 # le défaut (la première sert d'adresse par défaut pour les clients qui n'envoient pas de nom).

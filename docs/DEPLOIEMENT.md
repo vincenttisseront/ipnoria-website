@@ -16,7 +16,7 @@ ansible-playbook site.yml --ask-vault-pass --check --diff    # voir ce qui va ch
 ansible-playbook site.yml --ask-vault-pass
 ```
 
-Deux noms : `website_domain` (externe, `www.ipnoria.tech`, certificat Let's Encrypt) et `website_internal_domain` (interne, `ipnoria.ar-systems.fr`, certificat local de Caddy). Le nom externe, et `stats.<apex>` si les statistiques sont activées, doit pointer vers le serveur avant le premier passage. Le contrôle de santé utilise le nom interne.
+Deux noms : `website_domain` (externe, `www.ipnoria.tech`, certificat Let's Encrypt) et `website_internal_domain` (interne, nom du DNS privé, certificat local de Caddy ; vide par défaut, à renseigner dans AWX car il est propre à chaque installation). Le nom externe, et `stats.<apex>` si les statistiques sont activées, doit pointer vers le serveur avant le premier passage. Le contrôle de santé utilise le nom interne.
 
 **Accès par adresse IP** (reverse proxy, supervision) : Caddy présente aussi un certificat pour l'adresse IP du serveur, signé par son autorité locale (aucune autorité publique ne signe une adresse privée). `website_internal_ips` vaut par défaut l'adresse de l'interface de la route par défaut du serveur ; la renseigner pour en choisir une autre ou plusieurs (la première est celle présentée aux clients qui n'envoient pas de nom), `[]` pour désactiver. Le reverse proxy se connecte à `https://<IP>` en gardant `Host: <nom public>` ; il doit soit faire confiance à l'autorité locale de Caddy (`/data/caddy/pki/authorities/local/root.crt` dans le conteneur `caddy`), soit désactiver la vérification de ce certificat sur ce seul lien.
 
