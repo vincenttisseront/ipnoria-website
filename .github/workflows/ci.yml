@@ -55,6 +55,7 @@ jobs:
           NUXT_ACCOUNTS_SECRET: ci-only-accounts-secret-0123456789ab
           NUXT_SESSION_PASSWORD: ci-only-session-password-0123456789
           NUXT_ADMIN_EMAILS: admin@ipnoria.test
+          NUXT_POW_DISABLED: "true"   # preuve de travail du formulaire : désactivée pour le test automatisé seulement
           EXPECT_ADMIN: "1"
           PORT: 3000
         run: |
