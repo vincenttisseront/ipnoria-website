@@ -36,7 +36,7 @@ Avec Ansible : `ansible-playbook site.yml --ask-vault-pass --tags website` (tire
 
 ## Comptes utilisateurs et feuille de route
 
-1. Le SMTP doit fonctionner (vérification d'adresse, réinitialisation, alertes de sécurité, notifications des idées).
+1. Avec un SMTP qui fonctionne (`website_smtp_host`, `website_smtp_from`) : vérification d'adresse, réinitialisation du mot de passe, alertes de sécurité, notifications des idées. **Sans SMTP**, les comptes restent possibles en mode local (`website_accounts_without_mail: true`, activé par défaut) : inscription et connexion par mot de passe, adresse tenue pour valide sans vérification, changement d'adresse immédiat, et pas de réinitialisation par e-mail (l'administrateur dépanne). Ce mode s'arrête de lui-même dès qu'un SMTP est configuré. Si `vault_accounts_secret` est vide, les comptes sont désactivés et `/compte/connexion` répond 404 ; le journal de l'application (`docker compose logs app`, ligne `[comptes]`) dit ce qui manque.
 2. Dans le vault : `vault_accounts_secret` (`openssl rand -hex 32`). Il chiffre les secrets des applications d'authentification : ne le changez plus une fois des comptes créés.
 3. Facultatif, connexion GitHub : créer une application OAuth (URL de retour `https://<domaine>/api/account/github/callback`), renseigner `website_accounts_github_client_id` et `vault_accounts_github_client_secret`.
 4. Les idées de l'équipe (ancienne feuille de route) sont importées au premier démarrage ; elles se modèrent ensuite dans `/admin`, comme les idées proposées.

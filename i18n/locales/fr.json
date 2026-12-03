@@ -777,7 +777,9 @@
       "submit": "Envoyer le lien",
       "sent": "Vérifiez votre boîte",
       "sentText": "Si un compte existe avec cette adresse, le lien vient de partir. Il est valable une heure.",
-      "back": "Retour à la connexion"
+      "back": "Retour à la connexion",
+      "maillessTitle": "Pas de réinitialisation par e-mail",
+      "maillessText": "Ce site n'envoie pas d'e-mail : un lien de réinitialisation ne peut pas partir. Contactez l'administrateur du site pour récupérer l'accès à votre compte."
     },
     "reset": {
       "title": "Nouveau mot de passe",
@@ -790,7 +792,8 @@
       "verifyInvalid": "Ce lien de vérification n'est plus valable. Demandez-en un nouveau ci-dessous.",
       "emailChanged": "Votre adresse e-mail a été changée.",
       "emailInvalid": "Ce lien de changement d'adresse n'est plus valable.",
-      "welcome": "Compte créé. Un lien de vérification vient de partir : cliquez dessus pour pouvoir voter et proposer."
+      "welcome": "Compte créé. Un lien de vérification vient de partir : cliquez dessus pour pouvoir voter et proposer.",
+      "welcomeLocal": "Compte créé. Vous pouvez voter, proposer et commenter."
     },
     "verify": {
       "title": "Adresse à confirmer",
@@ -965,7 +968,9 @@
       "too_many_reports": "20 signalements en 24 heures : revenez demain, ou regroupez vos constats.",
       "campaign_closed": "La campagne est terminée.",
       "pow_required": "La vérification anti-robot a échoué. Rechargez la page et réessayez.",
-      "pow_invalid": "La vérification anti-robot a expiré. Réessayez."
+      "pow_invalid": "La vérification anti-robot a expiré. Réessayez.",
+      "email_taken": "Un compte existe déjà avec cette adresse. Connectez-vous.",
+      "mailless": "Ce site n'envoie pas d'e-mail : cette action n'est pas disponible."
     }
   },
   "ideas": {

@@ -98,7 +98,7 @@ const githubHref = computed(() => `/api/account/github/start?locale=${locale.val
         <div>
           <div class="flex items-baseline justify-between gap-3">
             <label for="si-pw" class="field-label">{{ t('account.password') }}</label>
-            <NuxtLink :to="localePath('compte-mot-de-passe-oublie')" class="text-sm text-muted hover:text-fg">{{ t('account.signIn.forgot') }}</NuxtLink>
+            <NuxtLink v-if="!state?.mailless" :to="localePath('compte-mot-de-passe-oublie')" class="text-sm text-muted hover:text-fg">{{ t('account.signIn.forgot') }}</NuxtLink>
           </div>
           <PasswordInput id="si-pw" v-model="password" autocomplete="current-password" />
         </div>

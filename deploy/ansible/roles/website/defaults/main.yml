@@ -27,5 +27,9 @@ website_internal_names: >-
   {{ ([website_internal_domain] if (website_internal_domain | default('')) | length > 0 else [])
   + (website_internal_ips | default([])) }}
 
+# Comptes utilisateurs sans serveur de messagerie : inscription et connexion par mot de passe, adresses non vérifiées,
+# pas de réinitialisation par e-mail (l'administrateur dépanne). N'a d'effet que sans SMTP ; exige vault_accounts_secret.
+website_accounts_without_mail: true
+
 # Page de maintenance (503) servie par Caddy à la place du site : -e website_maintenance=true
 website_maintenance: false

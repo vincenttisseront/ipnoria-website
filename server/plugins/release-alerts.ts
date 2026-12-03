@@ -13,7 +13,8 @@ export default defineNitroPlugin((nitro) => {
       await pool.query(`DELETE FROM user_tokens WHERE expires_at < now() - interval '7 days'`)
       await pool.query(`DELETE FROM webauthn_challenges WHERE expires_at < now()`)
       await pool.query(`DELETE FROM user_events WHERE created_at < now() - interval '1 year'`)
-      await pool.query(`DELETE FROM users WHERE email_verified_at IS NULL AND created_at < now() - interval '30 days'`)
+      // (sans SMTP, les adresses ne sont jamais vérifiées : on ne supprime rien)
+      if (!accountsMailless()) await pool.query(`DELETE FROM users WHERE email_verified_at IS NULL AND created_at < now() - interval '30 days'`)
       // Journal d'administration : deux ans ; preuves de travail expirées
       await pool.query(`DELETE FROM admin_audit WHERE created_at < now() - interval '2 years'`)
       await pool.query(`DELETE FROM pow_used WHERE expires_at < now()`)

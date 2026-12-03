@@ -3,6 +3,7 @@ import { registerSchema } from '#shared/account'
 
 // Inscription : même réponse que l'adresse soit libre ou non (pas d'énumération des comptes).
 // Adresse libre : compte créé, session ouverte, lien de vérification envoyé. Adresse prise : le titulaire est prévenu.
+// Sans SMTP (comptes locaux) : pas de lien, et une adresse prise est refusée (409).
 export default defineEventHandler(async (event) => {
   requireAccounts()
   assertSameOrigin(event)
@@ -19,6 +20,8 @@ export default defineEventHandler(async (event) => {
   const db = useDb()
   const existing = await db.query('SELECT id, locale FROM users WHERE lower(email) = $1', [email])
   // Une adresse d'administration ne se crée pas par le formulaire public.
+  // Sans e-mail, on ne peut prévenir personne : l'inscription dit franchement que l'adresse est prise.
+  if ((existing.rowCount || allowedAdmin(email)) && accountsMailless()) throw fail(409, 'email_taken')
   if (!existing.rowCount && allowedAdmin(email)) {
     await hashPassword(password)
     return { ok: true }
@@ -42,6 +45,6 @@ export default defineEventHandler(async (event) => {
   }
   await createSession(event, id)
   await recordEvent(event, { id, email, locale }, 'register')
-  await mailVerify(email, locale, displayName, await issueToken(id, 'verify', 24)).catch(err => console.error('[account]', err.message))
+  if (!accountsMailless()) await mailVerify(email, locale, displayName, await issueToken(id, 'verify', 24)).catch(err => console.error('[account]', err.message))
   return { ok: true }
 })

@@ -777,7 +777,9 @@
       "submit": "Send the link",
       "sent": "Check your inbox",
       "sentText": "If an account uses this address, the link is on its way. It is valid for one hour.",
-      "back": "Back to sign-in"
+      "back": "Back to sign-in",
+      "maillessTitle": "No reset by email",
+      "maillessText": "This site doesn't send email, so a reset link can't be sent. Contact the site administrator to get back into your account."
     },
     "reset": {
       "title": "New password",
@@ -790,7 +792,8 @@
       "verifyInvalid": "This verification link is no longer valid. Request a new one below.",
       "emailChanged": "Your email address was changed.",
       "emailInvalid": "This address change link is no longer valid.",
-      "welcome": "Account created. A verification link is on its way: click it to vote and propose."
+      "welcome": "Account created. A verification link is on its way: click it to vote and propose.",
+      "welcomeLocal": "Account created. You can vote, propose and comment."
     },
     "verify": {
       "title": "Address to confirm",
@@ -965,7 +968,9 @@
       "too_many_reports": "20 reports in 24 hours: come back tomorrow, or group your findings.",
       "campaign_closed": "The campaign is over.",
       "pow_required": "The anti-bot check failed. Reload the page and try again.",
-      "pow_invalid": "The anti-bot check expired. Try again."
+      "pow_invalid": "The anti-bot check expired. Try again.",
+      "email_taken": "An account already exists with this address. Sign in instead.",
+      "mailless": "This site doesn't send email: this action isn't available."
     }
   },
   "ideas": {

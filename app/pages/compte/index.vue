@@ -38,13 +38,14 @@ async function resendLink() {
 }
 
 const newEmail = ref('')
-const emailState = ref<'' | 'busy' | 'sent'>('')
+const emailState = ref<'' | 'busy' | 'sent' | 'done'>('')
 const emailError = ref('')
 async function changeEmail() {
   emailState.value = 'busy'; emailError.value = ''
   try {
     const r = await withReauth(() => $fetch('/api/account/email/change', { method: 'POST', body: { email: newEmail.value } }))
-    emailState.value = r ? 'sent' : ''
+    emailState.value = r ? (r.applied ? 'done' : 'sent') : ''
+    if (r?.applied) { await refresh(); newEmail.value = '' }
   }
   catch (err) { emailError.value = errorText(err); emailState.value = '' }
 }
@@ -54,7 +55,7 @@ const banner = computed(() => {
   if (q.verification === 'invalide') return { ok: false, text: t('account.banner.verifyInvalid') }
   if (q.email === 'ok') return { ok: true, text: t('account.banner.emailChanged') }
   if (q.email === 'invalide') return { ok: false, text: t('account.banner.emailInvalid') }
-  if (q.bienvenue === '1') return { ok: true, text: t('account.banner.welcome') }
+  if (q.bienvenue === '1') return { ok: true, text: state.value?.mailless ? t('account.banner.welcomeLocal') : t('account.banner.welcome') }
   return null
 })
 </script>
@@ -116,6 +117,7 @@ const banner = computed(() => {
         </div>
         <p v-if="emailError" role="alert" class="field-error">{{ emailError }}</p>
         <p v-if="emailState === 'sent'" role="status" class="text-sm text-ok">{{ t('account.emailSent') }}</p>
+        <p v-else-if="emailState === 'done'" role="status" class="text-sm text-ok">{{ t('account.banner.emailChanged') }}</p>
         <button type="submit" class="btn btn-secondary" :disabled="emailState === 'busy'">
           <span v-if="emailState === 'busy'" class="size-4 animate-spin rounded-full border-2 border-line-strong border-t-fg" aria-hidden="true" />{{ t('account.emailChange') }}
         </button>

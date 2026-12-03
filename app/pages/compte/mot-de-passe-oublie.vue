@@ -2,6 +2,8 @@
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const errorText = useAccountError()
+const { state, ensure } = useAccount()
+await ensure()
 useSeoMeta({ title: () => t('account.forgot.title'), robots: 'noindex' })
 const email = ref('')
 const busy = ref(false)
@@ -24,6 +26,11 @@ async function submit() {
   <div class="wrap py-16 md:py-20">
     <div class="mx-auto max-w-md">
       <h1 class="text-h2">{{ t('account.forgot.title') }}</h1>
+      <div v-if="state?.mailless" role="status" class="panel mt-8 p-6">
+        <p class="font-medium">{{ t('account.forgot.maillessTitle') }}</p>
+        <p class="mt-2 text-sm text-muted">{{ t('account.forgot.maillessText') }}</p>
+      </div>
+      <template v-else>
       <p class="mt-3 text-muted">{{ t('account.forgot.lead') }}</p>
       <div v-if="sent" role="status" class="panel mt-8 p-6">
         <p class="font-medium">{{ t('account.forgot.sent') }}</p>
@@ -39,6 +46,7 @@ async function submit() {
           <span v-if="busy" class="size-4 animate-spin rounded-full border-2 border-bg/30 border-t-bg" aria-hidden="true" />{{ t('account.forgot.submit') }}
         </button>
       </form>
+      </template>
       <p class="mt-6 text-center text-sm"><NuxtLink :to="localePath('compte-connexion')" class="link">{{ t('account.forgot.back') }}</NuxtLink></p>
     </div>
   </div>

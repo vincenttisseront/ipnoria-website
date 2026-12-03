@@ -28,8 +28,24 @@ export interface AccountUser {
 }
 export interface AccountSession { id: string, user: AccountUser, mfaPending: boolean, reauthAt: Date }
 
+/** Comptes locaux : autorisés à fonctionner sans SMTP (NUXT_ACCOUNTS_WITHOUT_MAIL). */
+function withoutMailAllowed(): boolean {
+  return String(useRuntimeConfig().accounts.withoutMail) === 'true'
+}
+/** Actifs avec la base et le secret, et soit le SMTP, soit le mode sans e-mail. */
 export function accountsEnabled(): boolean {
-  return hasDb() && hasSmtp() && String(useRuntimeConfig().accounts.secret).length >= 32
+  return hasDb() && String(useRuntimeConfig().accounts.secret).length >= 32 && (hasSmtp() || withoutMailAllowed())
+}
+/**
+ * Mode sans e-mail : pas de SMTP, donc ni lien de vérification, ni lien de réinitialisation, ni alertes.
+ * Dès qu'un SMTP est configuré, le fonctionnement normal reprend (les adresses non vérifiées devront l'être).
+ */
+export function accountsMailless(): boolean {
+  return withoutMailAllowed() && !hasSmtp()
+}
+/** Sans e-mail, aucune adresse ne peut être vérifiée : elle est tenue pour valide (l'état en base reste inchangé). */
+function trusted<T extends { emailVerified: boolean }>(u: T): T {
+  return accountsMailless() ? { ...u, emailVerified: true } : u
 }
 export function requireAccounts(): void {
   if (!accountsEnabled()) throw createError({ statusCode: 503, statusMessage: 'Accounts unavailable' })
@@ -100,7 +116,7 @@ const USER_SQL = `
 
 export async function loadUser(id: string): Promise<AccountUser | null> {
   const r = await useDb().query(`SELECT ${USER_SQL} FROM users u WHERE u.id = $1`, [id])
-  return r.rows[0] ?? null
+  return r.rows[0] ? trusted(r.rows[0] as AccountUser) : null
 }
 
 /** Session courante (ou null). Prolonge la session au plus une fois par heure. */
@@ -122,7 +138,7 @@ export async function getAccountSession(event: H3Event): Promise<AccountSession 
     setCookie(event, SESSION_COOKIE, token, { httpOnly: true, secure: secureCookie(), sameSite: 'lax', path: '/', maxAge: SESSION_DAYS * 86400 })
   }
   const { sid, mfa_pending, reauth_at, stale: _s, ...user } = row
-  const session: AccountSession = { id: sid, user, mfaPending: mfa_pending, reauthAt: reauth_at }
+  const session: AccountSession = { id: sid, user: trusted(user as AccountUser), mfaPending: mfa_pending, reauthAt: reauth_at }
   event.context.account = session
   return session
 }

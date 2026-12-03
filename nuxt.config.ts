@@ -42,9 +42,11 @@ export default defineNuxtConfig({
       busyIcsUrl: '',                // adresse iCalendar (secrète) de votre agenda : ses occupations bloquent les créneaux
       feedKey: '',                   // clé du flux /api/booking/feed.ics à ajouter dans votre agenda
     },
-    // Comptes utilisateurs (demandes de fonctionnalités) : actifs avec la base, le SMTP et ce secret (32 caractères ou plus)
+    // Comptes utilisateurs (demandes de fonctionnalités) : actifs avec la base, ce secret (32 caractères ou plus) et le SMTP,
+    // ou à défaut avec withoutMail (comptes locaux, sans e-mail)
     accounts: {
       secret: '',                    // NUXT_ACCOUNTS_SECRET : chiffre les secrets TOTP
+      withoutMail: false,            // NUXT_ACCOUNTS_WITHOUT_MAIL : comptes locaux sans SMTP (adresse non vérifiée, pas de réinitialisation par e-mail)
       breachCheck: true,             // NUXT_ACCOUNTS_BREACH_CHECK : refuse les mots de passe connus dans des fuites
       githubClientId: '',            // NUXT_ACCOUNTS_GITHUB_CLIENT_ID : connexion GitHub (facultative)
       githubClientSecret: '',        // NUXT_ACCOUNTS_GITHUB_CLIENT_SECRET

@@ -1,6 +1,6 @@
 import type { PublicUser } from '#shared/account'
 
-export interface AccountState { enabled: boolean, github: boolean, mfaPending: boolean, user: PublicUser | null }
+export interface AccountState { enabled: boolean, mailless: boolean, github: boolean, mfaPending: boolean, user: PublicUser | null }
 
 // État du compte partagé par l'en-tête et les pages ; rechargé après connexion, déconnexion ou modification.
 export function useAccount() {
@@ -8,7 +8,7 @@ export function useAccount() {
   const fetcher = useRequestFetch()
   async function refresh() {
     try { state.value = await fetcher<AccountState>('/api/account/me') }
-    catch { state.value = { enabled: false, github: false, mfaPending: false, user: null } }
+    catch { state.value = { enabled: false, mailless: false, github: false, mfaPending: false, user: null } }
   }
   async function ensure() { if (!state.value) await refresh() }
   async function logout() {

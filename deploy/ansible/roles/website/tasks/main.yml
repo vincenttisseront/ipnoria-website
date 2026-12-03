@@ -34,6 +34,13 @@
     quiet: true
   when: (website_internal_domain | default('')) | length > 0
 
+- name: Les comptes utilisateurs sont-ils activables ?
+  ansible.builtin.debug:
+    msg: >-
+      Comptes utilisateurs désactivés : vault_accounts_secret est vide (32 caractères au moins, openssl rand -hex 32).
+      La page /compte/connexion répondra 404.
+  when: vault_accounts_secret | default('') | length == 0
+
 - name: Dossier du site
   ansible.builtin.file:
     path: "{{ item }}"

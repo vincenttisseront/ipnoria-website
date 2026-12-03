@@ -4,6 +4,8 @@ import { forgotSchema } from '#shared/account'
 export default defineEventHandler(async (event) => {
   requireAccounts()
   assertSameOrigin(event)
+  // Sans SMTP, aucun lien ne peut partir : le dire plutôt que de promettre un e-mail qui n'arrivera pas.
+  if (accountsMailless()) throw fail(503, 'mailless')
   const { email, pow } = await readJson(event, forgotSchema)
   await verifyPow(event, pow)
   const r = await useDb().query('SELECT id::text, email, locale FROM users WHERE lower(email) = $1', [email])
