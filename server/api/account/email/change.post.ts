@@ -14,5 +14,5 @@ export default defineEventHandler(async (event) => {
   }
   // Adresse déjà prise : réponse identique, aucun e-mail (pas d'énumération)
   if (!taken.rowCount) await mailEmailChange(email, s.user.locale, await issueToken(s.user.id, 'email', 24, email))
-  return { ok: true }
+  return { ok: true, applied: false }
 })
