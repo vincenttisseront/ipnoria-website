@@ -8,6 +8,8 @@ import { createStoryboard, indexAt, type Storyboard, type StoryboardState } from
 export function useStoryboard(target: Ref<HTMLElement | undefined>, cues: readonly number[], duration: number) {
   const state = ref<StoryboardState>({ index: indexAt(cues, duration), position: duration, running: false, wanted: false, ended: true })
   const reduced = ref(false)
+  /** Faux tant que la page n'est pas hydratée : les commandes de lecture n'ont aucun effet avant. */
+  const ready = ref(false)
   /** Instant (horloge de la page) où la position a été lue pour la dernière fois : sert à caler les barres de progression. */
   const stamp = ref(0)
   let sb: Storyboard | undefined
@@ -17,6 +19,7 @@ export function useStoryboard(target: Ref<HTMLElement | undefined>, cues: readon
   const onVisibility = () => sb?.block('hidden', document.hidden)
 
   onMounted(() => {
+    ready.value = true
     reduced.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     sb = createStoryboard({
       cues, duration,
@@ -43,6 +46,7 @@ export function useStoryboard(target: Ref<HTMLElement | undefined>, cues: readon
   return {
     state,
     reduced,
+    ready,
     stamp,
     toggle: () => { if (!sb) return; if (state.value.ended) sb.restart(); else if (state.value.wanted) sb.pause(); else sb.play() },
     seek: (ms: number) => { if (!sb) return; started = true; sb.seek(ms); if (!reduced.value && !state.value.wanted && !state.value.ended) sb.play() },

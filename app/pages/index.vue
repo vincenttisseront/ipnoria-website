@@ -196,12 +196,12 @@ const terminal = computed(() => [
         <p class="mt-4 text-lg text-muted">{{ t('modules.lead') }}</p>
       </div>
       <dl class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        <div v-for="(m, i) in modules" :key="m.name" class="flex gap-4">
-          <span class="mt-0.5 shrink-0 text-accent"><AppIcon :name="moduleIcons[i] ?? 'network'" :size="20" /></span>
-          <div>
-            <dt class="font-semibold tracking-tight">{{ m.name }}</dt>
-            <dd class="mt-1.5 text-[0.95rem] text-muted">{{ m.text }}</dd>
-          </div>
+        <div v-for="(m, i) in modules" :key="m.name">
+          <dt class="relative pl-9 font-semibold tracking-tight">
+            <span class="absolute left-0 top-0.5 text-accent"><AppIcon :name="moduleIcons[i] ?? 'network'" :size="20" /></span>
+            {{ m.name }}
+          </dt>
+          <dd class="mt-1.5 pl-9 text-[0.95rem] text-muted">{{ m.text }}</dd>
         </div>
       </dl>
     </section>

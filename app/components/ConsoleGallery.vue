@@ -65,23 +65,25 @@ function onKey(e: KeyboardEvent) {
       >{{ t(`gallery.tabs.${s.key}`) }}</button>
     </div>
 
-    <figure :id="`panel-${current.key}`" role="tabpanel" :aria-labelledby="`tab-${current.key}`">
-      <div class="aspect-[1440/830] overflow-hidden" :class="current.dark ? 'bg-[#0b0f17]' : 'bg-[#f6f7f9]'">
-        <picture :key="current.key">
-          <source :srcset="`/img/${current.file}.webp`" type="image/webp">
-          <img
-            :src="`/img/${current.file}.png`"
-            :width="current.w"
-            :height="current.h"
-            :alt="t(`gallery.captions.${current.key}`)"
-            class="shot h-auto w-full"
-            loading="lazy"
-            decoding="async"
-          >
-        </picture>
-      </div>
-      <figcaption class="border-t border-line px-5 py-3 text-sm text-muted">{{ t(`gallery.captions.${current.key}`) }}</figcaption>
-    </figure>
+    <div :id="`panel-${current.key}`" role="tabpanel" :aria-labelledby="`tab-${current.key}`">
+      <figure>
+        <div class="aspect-[1440/830] overflow-hidden" :class="current.dark ? 'bg-[#0b0f17]' : 'bg-[#f6f7f9]'">
+          <picture :key="current.key">
+            <source :srcset="`/img/${current.file}.webp`" type="image/webp">
+            <img
+              :src="`/img/${current.file}.png`"
+              :width="current.w"
+              :height="current.h"
+              :alt="t(`gallery.captions.${current.key}`)"
+              class="shot h-auto w-full"
+              loading="lazy"
+              decoding="async"
+            >
+          </picture>
+        </div>
+        <figcaption class="border-t border-line px-5 py-3 text-sm text-muted">{{ t(`gallery.captions.${current.key}`) }}</figcaption>
+      </figure>
+    </div>
   </div>
 </template>
 

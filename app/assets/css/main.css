@@ -79,6 +79,13 @@
   --t-ok: #3dd6a3; --t-warn: #f5b544; --t-alert: #ff6b6b;
   color-scheme: dark;
   color: var(--t-fg);
+  /* Les jetons --color-* sont résolus à la racine : on les relie à nouveau ici, sinon le texte (--color-fg) reste celui du thème clair */
+  --color-bg: var(--t-bg); --color-surface: var(--t-surface); --color-raised: var(--t-raised); --color-tint: var(--t-tint);
+  --color-line: color-mix(in srgb, var(--t-tint) 9%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--t-tint) 17%, transparent);
+  --color-fg: var(--t-fg); --color-muted: var(--t-muted); --color-accent: var(--t-accent); --color-accent-strong: var(--t-accent-strong);
+  --color-accent-soft: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --color-ok: var(--t-ok); --color-warn: var(--t-warn); --color-alert: var(--t-alert);
 }
 
 @layer base {

@@ -52,6 +52,9 @@ N'ajoute pas de couleur en dur dans un composant : étends le `@theme`.
 - Aucune boîte de dialogue système (`alert`, `confirm`) : messages dans la page.
 - Formulaires : libellé visible sur chaque champ, erreur sous le champ reliée par `aria-describedby`, résumé `role="alert"` qui prend le focus.
 - Cibles tactiles ≥ 44 px pour les boutons.
+- Une commande qui n'agit qu'une fois la page hydratée (« Rejouer ») garde sa place mais reste `invisible` et `inert` avant : pas d'élément cliquable sans effet, pas de décalage de mise en page.
+- Une zone toujours sombre (`.theme-dark`) redéfinit aussi les jetons `--color-*` (résolus à la racine) : sans cela, `text-fg` y reste celui du thème clair.
+
 
 ## Rédaction
 

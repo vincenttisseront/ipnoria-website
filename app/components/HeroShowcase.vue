@@ -144,7 +144,7 @@ const on = (cond: boolean) => (cond ? 'is-on' : '')
           </nav>
           <div class="mt-auto flex items-center gap-2 border-t border-line px-1 pt-3">
             <span class="flex size-7 items-center justify-center rounded-full bg-raised font-medium">CM</span>
-            <span class="flex flex-col leading-tight"><span>c.martin</span><span class="text-[0.75rem] text-muted">{{ t('showcase.c.role') }}</span></span>
+            <span class="flex flex-col leading-tight"><span>admin.exemple</span><span class="text-[0.75rem] text-muted">{{ t('showcase.c.role') }}</span></span>
           </div>
         </aside>
 
@@ -394,7 +394,8 @@ const on = (cond: boolean) => (cond ? 'is-on' : '')
           <span class="mt-0.5 hidden text-[0.8rem] leading-snug text-muted lg:block">{{ t(`showcase.chapters.${c}.text`) }}</span>
         </button>
       </div>
-      <button v-if="!sb.reduced.value" type="button" class="btn btn-secondary shrink-0 self-start" @click="sb.toggle()">
+      <!-- Avant l'hydratation (ou sans JavaScript) le bouton garde sa place mais reste invisible et inerte : il n'aurait aucun effet -->
+      <button v-if="!sb.reduced.value" type="button" class="btn btn-secondary shrink-0 self-start" :class="{ invisible: !sb.ready.value }" :inert="!sb.ready.value" @click="sb.toggle()">
         <svg v-if="control.icon === 'pause'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
         <svg v-else-if="control.icon === 'play'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 7 5.5z" /></svg>
         <AppIcon v-else name="refresh" :size="16" />
