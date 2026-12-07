@@ -139,7 +139,7 @@
       },
       {
         "name": "Filtrage DNS",
-        "text": "Journal des requêtes, listes blanches et noires en un clic, listes hosts et adblock, détection de tunnels DNS."
+        "text": "Journal des requêtes, listes blanches et noires en un clic, listes hosts et adblock avec mise à jour quotidienne facultative, un seul référencement par domaine (jokers compris), détection de tunnels DNS."
       },
       {
         "name": "Accès réseau",

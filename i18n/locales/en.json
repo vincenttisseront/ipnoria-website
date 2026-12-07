@@ -139,7 +139,7 @@
       },
       {
         "name": "DNS filtering",
-        "text": "Query log, one-click allow and block lists, hosts and adblock lists, DNS tunnel detection."
+        "text": "Query log, one-click allow and block lists, hosts and adblock lists with an optional daily refresh, one entry per domain (wildcards included), DNS tunnel detection."
       },
       {
         "name": "Network access",
