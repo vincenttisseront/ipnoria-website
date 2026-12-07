@@ -31,7 +31,7 @@ N'ajoute pas de couleur en dur dans un composant : étends le `@theme`.
 
 ## Mise en page
 
-- Ouverture centrée : badge de version, titre, une phrase, deux boutons, puis la console réelle dans une fenêtre.
+- Ouverture centrée : badge de version, titre, une phrase, deux boutons, puis la console reconstruite et animée dans une fenêtre ; les captures réelles suivent plus bas (section « captures »).
 - Fonctionnalités en grille irrégulière : seules les tuiles qui *montrent* quelque chose sont grandes (démo IPAM, schéma du cluster). Les autres : icône, titre, deux phrases.
 - Les listes homogènes (modules) ne sont pas des cartes : icône + texte, sans cadre.
 - Une numérotation n'apparaît que pour une vraie séquence (construction de l'ISO).
@@ -39,7 +39,8 @@ N'ajoute pas de couleur en dur dans un composant : étends le `@theme`.
 
 ## Mouvement
 
-- Mouvements non déclenchés limités à deux : la capture de l'ouverture qui se redresse au chargement, et la scène 3D d'allocation (plage → adresse → DNS), jouée seulement quand elle est visible, avec un bouton pause et un état final fixe si l'animation est réduite.
+- Mouvements non déclenchés limités à deux ; il n'y en a qu'un aujourd'hui : l'animation d'ouverture (`HeroShowcase`), la console reconstruite qui joue « une adresse, toute la chaîne » (allocation, A + PTR + réservation DHCP, 802.1X, bascule du cluster). Elle remplace le redressement de la capture et la scène 3D d'allocation (retirée : même histoire). Règles : le HTML servi est l'image finale et la lecture y revient ; une seule lecture, puis « Rejouer » ; pause visible au clavier ; pause automatique hors écran et onglet masqué ; chapitres en onglets ARIA ; mouvement réduit = image finale, sans lecture ; transform et opacity seulement, courbe cubic-bezier(0.2, 0.7, 0.2, 1) ; chaque étape laisse au moins deux secondes de lecture.
+- Tout ce que montre l'animation existe dans la version publiée du produit (libellés repris de la console, aucune durée ni volumétrie inventée), avec des données fictives (RFC 1918, exemple.lan).
 - Tout le reste répond à une action (allocation d'une adresse, changement d'onglet, copie).
 - `prefers-reduced-motion` est respecté globalement : ne le contourne pas.
 

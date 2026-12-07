@@ -30,7 +30,7 @@ function onKey(e: KeyboardEvent) {
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_40px_120px_-40px_rgb(91_140_255/0.45)]">
+  <div class="overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_40px_120px_-40px_color-mix(in_srgb,var(--color-accent)_45%,transparent)]">
     <!-- barre de fenêtre -->
     <div class="flex items-center gap-4 border-b border-line bg-raised/60 px-4 py-2.5">
       <span class="flex gap-1.5" aria-hidden="true">
@@ -75,7 +75,7 @@ function onKey(e: KeyboardEvent) {
             :height="current.h"
             :alt="t(`gallery.captions.${current.key}`)"
             class="shot h-auto w-full"
-            :fetchpriority="active === 0 ? 'high' : 'auto'"
+            loading="lazy"
             decoding="async"
           >
         </picture>

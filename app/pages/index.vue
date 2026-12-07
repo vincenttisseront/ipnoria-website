@@ -85,12 +85,10 @@ const terminal = computed(() => [
         </div>
       </div>
       <div class="wrap relative pb-6">
-        <div class="hero-shot">
-          <ConsoleGallery />
-        </div>
-        <p class="mt-4 text-center text-sm text-muted">
-          {{ t('gallery.lead') }}
-          <NuxtLink :to="localePath('visite')" class="link ml-1">{{ t('tour.cta') }}</NuxtLink>
+        <HeroShowcase />
+        <p class="mt-5 text-center text-sm text-muted">
+          {{ t('showcase.note') }}
+          <a href="#captures" class="link ml-1">{{ t('showcase.noteLink') }}</a>
         </p>
       </div>
     </section>
@@ -106,13 +104,16 @@ const terminal = computed(() => [
       </ul>
     </section>
 
-    <!-- Une allocation en 3D : de la plage d'adresses au nom publié -->
-    <section class="wrap py-20" aria-labelledby="alloc-title">
+    <!-- La console réelle : captures, en onglets (la reconstitution de l'ouverture n'est pas une maquette) -->
+    <section id="captures" class="wrap py-20" aria-labelledby="captures-title">
       <div class="max-w-2xl">
-        <h2 id="alloc-title" class="text-h2">{{ t('alloc.title') }}</h2>
-        <p class="mt-4 text-lg text-muted">{{ t('alloc.lead') }}</p>
+        <h2 id="captures-title" class="text-h2">{{ t('gallery.title') }}</h2>
+        <p class="mt-4 text-lg text-muted">
+          {{ t('gallery.lead') }}
+          <NuxtLink :to="localePath('visite')" class="link ml-1">{{ t('tour.cta') }}</NuxtLink>
+        </p>
       </div>
-      <AllocationScene class="mt-10" />
+      <ConsoleGallery class="mt-10" />
     </section>
 
     <!-- Fonctionnalités : deux tuiles vivantes (IPAM, cluster), les autres en texte -->
@@ -245,18 +246,3 @@ const terminal = computed(() => [
     </section>
   </div>
 </template>
-
-<style scoped>
-/* Seul mouvement non déclenché de la page : la capture se redresse une fois, au chargement */
-.hero-shot {
-  perspective: 1800px;
-}
-.hero-shot > :deep(*) {
-  animation: tilt-in 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  transform-origin: 50% 0%;
-}
-@keyframes tilt-in {
-  from { opacity: 0; transform: rotateX(14deg) translateY(24px) scale(0.97); }
-  to { opacity: 1; transform: none; }
-}
-</style>

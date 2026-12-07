@@ -30,6 +30,8 @@
   --color-warn: var(--t-warn);
   --color-alert: var(--t-alert);
   --color-code: #05070c;
+  --color-on-accent: #ffffff;   /* texte posé sur l'accent plein (boutons, pastilles) */
+  --color-shade: #000000;       /* ombres portées, mélangées en transparence */
 
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;

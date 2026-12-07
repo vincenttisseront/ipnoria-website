@@ -12,12 +12,9 @@ const nodes = computed(() => [
 <template>
   <div>
     <p class="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent-soft px-3 py-1 text-[0.8rem] text-fg">
-      <span class="relative flex size-2" aria-hidden="true">
-        <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
-        <span class="relative inline-flex size-2 rounded-full bg-accent" />
-      </span>
+      <span class="inline-flex size-2 rounded-full bg-accent" aria-hidden="true" />
       {{ t('cluster.vip') }}
-      <span class="font-mono text-muted">192.0.2.10</span>
+      <span class="font-mono text-muted">10.20.0.10</span>
     </p>
     <div class="ml-5 h-5 w-px bg-gradient-to-b from-accent to-accent/20" aria-hidden="true" />
 
