@@ -291,6 +291,10 @@
         "text": "EJBCA : autorités et CRL, certificats, SCEP, publication dans l'AD, certificats de postes, sauvegarde et mises à jour."
       },
       {
+        "name": "Contrôleur de domaine (expérimental)",
+        "text": "Samba AD hébergé : rejoindre un domaine existant, réplication, rôles qui suivent le maître du cluster, SYSVOL avec conflits résolus stratégie par stratégie, heure signée, rapport de compatibilité de l'AD source."
+      },
+      {
         "name": "Import et AD",
         "text": "Exports Windows DHCP et DNS, transfert de zone, LDAP, NetBox, NPS."
       },

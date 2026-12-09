@@ -291,6 +291,10 @@
         "text": "EJBCA: authorities and CRLs, certificates, SCEP, publication in AD, workstation certificates, backup and updates."
       },
       {
+        "name": "Domain controller (experimental)",
+        "text": "Hosted Samba AD: join an existing domain, replication, roles that follow the cluster master, SYSVOL with conflicts resolved policy by policy, signed time, source AD compatibility report."
+      },
+      {
         "name": "Import and AD",
         "text": "Windows DHCP and DNS exports, zone transfer, LDAP, NetBox, NPS."
       },
