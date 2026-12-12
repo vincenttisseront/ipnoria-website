@@ -6,7 +6,7 @@ const shots = [
   { key: 'ipam', file: 'console-ipam-adresses', w: 1440, h: 830, path: 'ipam/adresses', dark: false },
   { key: 'dns', file: 'console-dns-enregistrements', w: 1440, h: 640, path: 'dns/zones', dark: false },
   { key: 'dhcp', file: 'console-dhcp-reservations', w: 1440, h: 385, path: 'dhcp/reservations', dark: false },
-  { key: 'radius', file: 'console-radius-regles', w: 1210, h: 409, path: 'radius/regles', dark: false },
+  { key: 'radius', file: 'console-radius-regles', w: 1210, h: 426, path: 'radius/regles', dark: false },
   { key: 'tree', file: 'console-ipam-reseaux-sombre', w: 1440, h: 445, path: 'ipam/reseaux', dark: true },
 ] as const
 
