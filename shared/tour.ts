@@ -6,7 +6,7 @@ const IMG = {
   ipam: { file: 'console-ipam-adresses', w: 1440, h: 830 },
   dns: { file: 'console-dns-enregistrements', w: 1440, h: 640 },
   dhcp: { file: 'console-dhcp-reservations', w: 1440, h: 385 },
-  radius: { file: 'console-radius-regles', w: 1210, h: 409 },
+  radius: { file: 'console-radius-regles', w: 1210, h: 426 },
 }
 
 const fr: TourScenario[] = [
