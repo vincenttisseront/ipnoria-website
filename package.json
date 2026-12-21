@@ -24,7 +24,7 @@
     "@node-rs/argon2": "^2.2.2",
     "@nuxtjs/i18n": "^10.6.0",
     "@resvg/resvg-js": "^2.6.2",
-    "@simplewebauthn/browser": "^14.0.0",
+    "@simplewebauthn/browser": "^14.2.0",
     "@simplewebauthn/server": "^14.1.0",
     "@tailwindcss/vite": "^4.3.5",
     "markdown-it": "^15.0.3",
